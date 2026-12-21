@@ -2,11 +2,14 @@
 // (randaccent, decoratief, lege alt). Zonder beeld verdwijnt de plek uit de lay-out: op productie wordt er niets
 // gerenderd (geen lege ruimte, geen gestreept vlak). Alleen in ontwikkelmodus is de ingetekende plek met opschrift
 // zichtbaar, gemarkeerd met data-placeholder zodat de woordtoets hem vangt. Nooit achter tekst, één per sectie.
+import Image from 'next/image';
+
 const DEV = process.env.NODE_ENV !== 'production';
 
 export default function PhotoPlace({ label, src, className = '', imgClassName = '' }) {
   if (src) {
-    return <img src={src} alt="" aria-hidden="true" className={`pointer-events-none select-none ${imgClassName}`} />;
+    // next/image: het bronbestand is groot (1254 px, 1,8 MB); zo levert Next een kleine variant en laadt het beeld lui (SEO-week 52).
+    return <Image src={src} alt="" aria-hidden="true" width={1254} height={1254} sizes="256px" loading="lazy" className={`pointer-events-none select-none ${imgClassName}`} />;
   }
   if (!DEV) return null;
   return (
